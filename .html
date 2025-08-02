@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cyber Froly Profile</title>
+  <style>
+    body {
+      margin:0; padding:0; font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(180deg, #000000, #1a1a1a);
+      color: #00ffff;
+      overflow-x: hidden;
+    }
+    .password-screen {
+      position: fixed; top:0; left:0; right:0; bottom:0;
+      background: url('https://i.ibb.co/SXTTmFmn/YJoi-En-As-UG.jpg') center/cover no-repeat;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      z-index: 9999;
+    }
+    .password-screen input {
+      padding: 10px; border-radius: 10px; border:none; outline:none;
+      width: 250px; font-size: 1rem; margin-bottom: 10px;
+      color: #00ffff; background: rgba(0,0,0,0.5);
+      text-align: center;
+      font-weight: bold;
+      letter-spacing: 2px;
+      border: 2px solid #00ffff;
+    }
+    .password-screen button {
+      padding: 10px 20px; border-radius: 20px;
+      background: #00ffff; color: #000; font-weight: bold;
+      border: none; cursor: pointer;
+      transition: 0.3s ease;
+      box-shadow: 0 0 15px #00ffff;
+    }
+    .password-screen button:hover {
+      background: #0ff;
+      transform: scale(1.05);
+    }
+    .container {
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 30px;
+      border-radius: 25px;
+      background: rgba(255,255,255,0.05);
+      box-shadow: 0 0 40px rgba(0,255,255,0.3);
+      backdrop-filter: blur(10px);
+      text-align: center;
+      display: none;
+    }
+    .profile-img {
+      width: 170px; height: 170px; border-radius: 50%; object-fit: cover;
+      border: 5px solid #00ffff;
+      box-shadow: 0 0 20px #00ffff;
+      animation: pulse 4s infinite;
+      margin-bottom: 10px;
+    }
+    @keyframes pulse {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    h1 { font-size: 2.2rem; margin-bottom: 0; }
+    h3 { font-size: 1.3rem; color: #aaa; margin-top: 0; }
+    p.bio { font-style: italic; margin: 20px 0; }
+    .skills, .projects, .comments-section {
+      margin-top: 30px; text-align: left;
+    }
+    .skills h3, .projects h3, .comments-section h3 {
+      margin-bottom: 10px; color: #00ffff;
+    }
+    ul {
+      list-style: none; padding: 0;
+    }
+    li {
+      margin-bottom: 10px;
+      transition: transform 0.3s;
+    }
+    li:hover {
+      transform: translateX(10px);
+      color: #0ff;
+    }
+    textarea {
+      width: 100%; padding: 10px; border-radius: 8px;
+      margin-top: 10px; background: rgba(255,255,255,0.1);
+      color: #fff; border: none; resize: none;
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 1rem;
+    }
+    .submit-btn {
+      margin-top: 10px;
+      background: #00ffff;
+      color: #000;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: bold;
+      box-shadow: 0 0 15px #00ffff;
+    }
+    .submit-btn:hover {
+      background: #0ff;
+      transform: scale(1.05);
+    }
+    .contact-btn {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 12px 24px;
+      background: #00ffff;
+      color: #000;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      box-shadow: 0 0 15px #00ffff;
+      transition: 0.3s;
+    }
+    .contact-btn:hover {
+      background: #0ff;
+      transform: scale(1.05);
+    }
+    .projects-list, .comments-list {
+      max-height: 200px; overflow-y: auto; margin-top: 10px;
+      background: rgba(0,255,255,0.05);
+      border-radius: 10px; padding: 10px; font-size: 0.9rem;
+      color: #0ff;
+    }
+    .projects-list p, .comments-list p {
+      border-bottom: 1px solid #00ffff;
+      padding: 6px 0;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="password-screen" id="passwordScreen">
+    <h2>🔐 Enter Password</h2>
+    <input type="password" id="passwordInput" placeholder="Password..." />
+    <button onclick="checkPassword()">Enter</button>
+  </div>
+
+  <div class="container" id="mainContent">
+    <img class="profile-img" src="https://i.ibb.co/Y4dz0MpY/j7k-IKA3p4k.jpg" alt="Pasindu Anime" />
+    <h1>Pasindu Jayasundara</h1>
+    <h3>Cyber Froly 🥷</h3>
+    <p class="bio">Power by Cyber Mathrix team member</p>
+
+    <div class="skills">
+      <h3>Skills 🏆</h3>
+      <ul>
+        <li>💻 FRONEXT MD BOT (Whatsapp bot owner)</li>
+        <li>🕵️‍♂️ Hacking Tips</li>
+        <li>🎬 Video Editing</li>
+        <li>✨ See More Coming Soon...</li>
+      </ul>
+    </div>
+
+    <div class="projects">
+      <h3>🛠️ Add New Project</h3>
+      <textarea id="projectInput" rows="3" placeholder="Write about your new project here..."></textarea>
+      <button class="submit-btn" onclick="addProject()">Add Project (Admin Only)</button>
+      <div class="projects-list" id="projectsList"></div>
+    </div>
+
+    <div class="comments-section">
+      <h3>💬 Comments by Others</h3>
+      <textarea id="commentInput" rows="2" placeholder="Write a comment... (name required)"></textarea>
+      <button class="submit-btn" onclick="addComment()">Submit Comment</button>
+      <div class="comments-list" id="commentsList"></div>
+    </div>
+
+    <a class="contact-btn" href="https://wa.me/94743491027?text=*Froly🥷*" target="_blank">📞 Contact Me</a>
+  </div>
+
+  <script>
+    const adminPassword = "froly123";
+
+    function checkPassword() {
+      const input = document.getElementById("passwordInput").value;
+      if (input === adminPassword) {
+        document.getElementById("passwordScreen").style.display = "none";
+        document.getElementById("mainContent").style.display = "block";
+      } else {
+        alert("Wrong password!");
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      loadProjects();
+      loadComments();
+    });
+
+    function addProject() {
+      const input = document.getElementById("projectInput");
+      const text = input.value.trim();
+      if (!text) {
+        alert("Please write something about your project.");
+        return;
+      }
+      const pwd = prompt("Enter admin password to add project:");
+      if (pwd !== adminPassword) {
+        alert("Wrong password! Cannot add project.");
+        return;
+      }
+      let projects = JSON.parse(localStorage.getItem("projects") || "[]");
+      projects.push(text);
+      localStorage.setItem("projects", JSON.stringify(projects));
+      input.value = "";
+      loadProjects();
+    }
+
+    function loadProjects() {
+      const projectsList = document.getElementById("projectsList");
+      let projects = JSON.parse(localStorage.getItem("projects") || "[]");
+      projectsList.innerHTML = projects.length === 0 ? "<p>No projects added yet.</p>" : "";
+      projects.forEach(proj => {
+        const p = document.createElement("p");
+        p.textContent = proj;
+        projectsList.appendChild(p);
+      });
+    }
+
+    function addComment() {
+      const input = document.getElementById("commentInput");
+      const text = input.value.trim();
+      if (!text) {
+        alert("Please write a comment.");
+        return;
+      }
+      let comments = JSON.parse(localStorage.getItem("comments") || "[]");
+      comments.push(text);
+      localStorage.setItem("comments", JSON.stringify(comments));
+      input.value = "";
+      loadComments();
+    }
+
+    function loadComments() {
+      const commentsList = document.getElementById("commentsList");
+      let comments = JSON.parse(localStorage.getItem("comments") || "[]");
+      commentsList.innerHTML = comments.length === 0 ? "<p>No comments yet.</p>" : "";
+      comments.forEach(comm => {
+        const p = document.createElement("p");
+        p.textContent = comm;
+        commentsList.appendChild(p);
+      });
+    }
+  </script>
+</body>
+</html>
